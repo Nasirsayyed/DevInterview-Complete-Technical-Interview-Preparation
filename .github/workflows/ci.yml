@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Sandbox runner tests (SQL)
+        run: python3 -m unittest discover -s tests/sandbox -v
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
       - name: Test (unit + integration, including SQL Server migrations)

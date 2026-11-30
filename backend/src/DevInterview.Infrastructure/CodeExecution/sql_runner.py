@@ -18,14 +18,28 @@ def format_value(value) -> str:
     return str(value)
 
 
+def strip_leading_comments(sql: str) -> str:
+    """Removes leading whitespace, `-- line` and `/* block */` comments so the statement type can be checked."""
+    text = sql.lstrip()
+    while True:
+        if text.startswith("--"):
+            newline = text.find("\n")
+            text = "" if newline < 0 else text[newline + 1:].lstrip()
+        elif text.startswith("/*"):
+            end = text.find("*/")
+            text = "" if end < 0 else text[end + 2:].lstrip()
+        else:
+            return text
+
+
 def main() -> int:
     setup = sys.stdin.read()
     with open("main.sql", encoding="utf-8") as f:
         query = f.read().strip().rstrip(";")
-    if not query:
+    if not strip_leading_comments(query):
         print("Empty query", file=sys.stderr)
         return 1
-    lowered = query.lower()
+    lowered = strip_leading_comments(query).lower()
     if not (lowered.startswith("select") or lowered.startswith("with")):
         print("Only SELECT queries (optionally with CTEs) are allowed.", file=sys.stderr)
         return 1

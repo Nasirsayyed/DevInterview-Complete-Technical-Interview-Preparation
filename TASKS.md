@@ -64,7 +64,9 @@ Status legend: `[ ]` not started · `[~]` in progress / partially verified · `[
 - [x] GitHub Actions CI (backend with SQL Server service, Android, admin)
 - [x] Android ↔ API contract checks: all 98 client routes exist, 34 request bodies match field-for-field, 50 captured live responses decode (`ApiContractTest`)
 - [x] Android release build with R8 minification (unsigned APK) builds
-- [~] Container images: API build stage verified; API runtime layer (deb.debian.org blocked by network policy) and admin image (Docker Hub 429) not built here
+- [x] Admin image builds and serves (SPA fallback, security headers)
+- [~] API image: build stage verified; runtime layer not built here (deb.debian.org blocked by this environment's network policy)
+- [x] All 23 seeded challenges solvable in the sandbox (reference solutions Accepted incl. hidden tests; `verify-challenges.py`); starter code runs in every allowed language
 - [~] Android instrumented/device testing — not run (no emulator here); JVM + Robolectric tests pass
 
 ## Requires external accounts / configuration before production
