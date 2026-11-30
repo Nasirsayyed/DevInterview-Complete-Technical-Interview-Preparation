@@ -13,7 +13,8 @@ User code **never runs inside the API process**. The API's `ICodeExecutionProvid
 Every run starts a new container with:
 
 - `--network none` (no network), `--read-only` root filesystem, `tmpfs` for `/work` and `/tmp`
-- `--memory` = `--memory-swap` = the challenge memory limit, `--cpus 1`, `--pids-limit 64`
+- `--memory` = `--memory-swap` = the challenge memory limit (raised to the language's `MinMemoryMb` when set — Kotlin uses
+  768 MB because `kotlinc` runs in the same container), `--cpus 1`, `--pids-limit 64`
 - `--cap-drop ALL`, `--security-opt no-new-privileges`, `--user 65534:65534` (nobody)
 - per-test-case `timeout -s KILL` and a hard wall-clock deadline enforced by the API (container is force-removed)
 - output is truncated to `CodeExecution:OutputLimitBytes`

@@ -316,9 +316,9 @@ CHALLENGES = [
                "For each value v, check whether target − v was seen before, using a hash map from value to index."],
               "Scan once, storing each value's index in a hash map. For element i, if `target - a[i]` is in the map, print the stored index and i. "
               "This is O(n) time and O(n) space, versus O(n²) for checking every pair.",
-              two_sum, [lines(4, "2 7 11 15", 9), lines(5, "3 -1 4 8 6", 7), lines(2, "5 5", 10), lines(6, "1 -2 3 -4 5 -6", -10),
+              two_sum, [lines(4, "2 7 11 15", 9), lines(5, "3 -1 4 9 6", 8), lines(2, "5 5", 10), lines(6, "1 -2 3 -4 5 -6", -10),
                         two_sum_case(20), two_sum_case(200)],
-              why={0: "2 + 7 = 9 at indices 0 and 1.", 1: "-1 + 8 = 7."}),
+              why={0: "2 + 7 = 9 at indices 0 and 1.", 1: "-1 + 9 = 8 at indices 1 and 3; no other pair sums to 8."}),
 
     challenge("ch-reverse-words", "Reverse Words", "Strings", "Easy",
               "Reverse the order of the words in a sentence. Words are separated by one or more spaces; the output must use single spaces "

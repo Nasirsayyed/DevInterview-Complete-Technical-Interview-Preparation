@@ -19,6 +19,16 @@ for f in glob.glob(os.path.join(ROOT, "questions", "*.json")):
 challenges = {c["key"] for c in load("challenges.json")}
 for c in load("challenges.json"):
     assert any(t["sample"] for t in c["tests"]) and any(not t["sample"] for t in c["tests"]), f"{c['key']}: needs sample and hidden tests"
+# Two Sum promises exactly one valid pair; every test must honour that or correct answers would be rejected.
+for c in load("challenges.json"):
+    if c["key"] != "ch-two-sum":
+        continue
+    for t in c["tests"]:
+        _, values, target = t["in"].split("\n")[:3]
+        a, target = list(map(int, values.split())), int(target)
+        pairs = [(i, j) for i in range(len(a)) for j in range(i + 1, len(a)) if a[i] + a[j] == target]
+        assert len(pairs) == 1, f"ch-two-sum: test {t['in'][:30]!r} has {len(pairs)} valid pairs"
+        assert t["out"] == f"{pairs[0][0]} {pairs[0][1]}", f"ch-two-sum: expected output mismatch for {t['in'][:30]!r}"
 for p in load("learning-paths.json"):
     for m in p["modules"]:
         for l in m["lessons"]:

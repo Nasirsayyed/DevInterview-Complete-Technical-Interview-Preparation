@@ -32,7 +32,7 @@ Status legend: `[ ]` not started · `[~]` in progress / partially verified · `[
 - [x] Docker sandbox provider (verified: Accepted / WA / CE / TLE / memory / no-network), Judge0 and Disabled providers
 - [x] Run/Submit with idempotency keys and quotas; submissions history
 - [x] Android challenge list/detail/editor (drafts, custom input, console) + tests
-- [~] Kotlin sandbox image (`sandbox/images/kotlin`) — Dockerfile written; not built here (Docker Hub returns 429 rate limits in this environment)
+- [x] Kotlin sandbox image builds; Kotlin and Java Two Sum submissions verified end to end (Accepted 6/6; wrong answer detected)
 
 ## Phase 6 — AI features
 - [x] Provider abstraction (Anthropic SDK, OpenAI-compatible), orchestrator with retries/failover/JSON repair/usage logging

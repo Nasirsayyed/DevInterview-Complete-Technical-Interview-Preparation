@@ -17,6 +17,11 @@ public sealed class SandboxLanguage
     public int CompileTimeoutSeconds { get; set; } = 30;
     /// <summary>Extra milliseconds added to the time limit for slow-starting runtimes (JVM, .NET).</summary>
     public int StartupAllowanceMs { get; set; }
+    /// <summary>
+    /// Minimum container memory in MB. Compilation runs in the same container as the program, and some compilers
+    /// (kotlinc, the C# compiler) need more memory than a typical challenge limit; the effective limit is the larger value.
+    /// </summary>
+    public int MinMemoryMb { get; set; }
 }
 
 public sealed class CodeExecutionOptions
@@ -84,7 +89,7 @@ public sealed class DockerSandboxExecutionProvider : ICodeExecutionProvider, IDi
 
             var deadline = TimeSpan.FromSeconds(language.CompileTimeoutSeconds + 10) +
                            TimeSpan.FromMilliseconds((timeLimitMs + 1500.0) * Math.Max(1, request.Inputs.Count));
-            var memory = Math.Clamp(request.Limits.MemoryLimitMb, 32, 2048);
+            var memory = Math.Clamp(Math.Max(request.Limits.MemoryLimitMb, language.MinMemoryMb), 32, 2048);
             var name = $"di-sbx-{id}";
             var args = new List<string>
             {
