@@ -16,11 +16,12 @@ RUN dotnet publish backend/src/DevInterview.API/DevInterview.API.csproj -c Relea
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 # The Docker code-execution provider shells out to the docker CLI (daemon access is granted at run time).
-RUN apt-get update && apt-get install -y --no-install-recommends docker.io curl && rm -rf /var/lib/apt/lists/*
+# The static CLI binary is copied from the official image, so no package manager is needed.
+COPY --from=docker:27-cli /usr/local/bin/docker /usr/local/bin/docker
 WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_URLS=http://+:8080 \
     DOTNET_RUNNING_IN_CONTAINER=true
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD curl -fsS http://localhost:8080/health || exit 1
+# Liveness/readiness: probe GET /health from the orchestrator (the runtime image has no curl).
 ENTRYPOINT ["dotnet", "DevInterview.API.dll"]

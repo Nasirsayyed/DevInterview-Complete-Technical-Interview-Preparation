@@ -65,7 +65,7 @@ Status legend: `[ ]` not started · `[~]` in progress / partially verified · `[
 - [x] Android ↔ API contract checks: all 98 client routes exist, 34 request bodies match field-for-field, 50 captured live responses decode (`ApiContractTest`)
 - [x] Android release build with R8 minification (unsigned APK) builds
 - [x] Admin image builds and serves (SPA fallback, security headers)
-- [~] API image: build stage verified; runtime layer not built here (deb.debian.org blocked by this environment's network policy)
+- [x] API image builds (static docker CLI, no package manager); full `docker compose` stack verified: migrations + seeding, smoke test, sandboxed submissions in Python/SQL/Kotlin/C# with network blocked, admin panel against the API
 - [x] All 23 seeded challenges solvable in the sandbox (reference solutions Accepted incl. hidden tests; `verify-challenges.py`); starter code runs in every allowed language
 - [~] Android instrumented/device testing — not run (no emulator here); JVM + Robolectric tests pass
 
