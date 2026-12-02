@@ -249,7 +249,7 @@
   "difficulty": "Intermediate",
   "title": "override vs new",
   "body": "What does this program print?",
-  "code": "class A { public virtual string Name() => \"A\"; }\nclass B : A { public override string Name() => \"B\"; }\nclass C : A { public new string Name() => \"C\"; }\n\nA b = new B();\nA c = new C();\nConsole.WriteLine(b.Name() + c.Name());",
+  "code": "A b = new B();\nA c = new C();\nConsole.WriteLine(b.Name() + c.Name());\n\nclass A { public virtual string Name() => \"A\"; }\nclass B : A { public override string Name() => \"B\"; }\nclass C : A { public new string Name() => \"C\"; }",
   "lang": "csharp",
   "options": [
    {

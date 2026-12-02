@@ -69,8 +69,9 @@ QUESTIONS = [
        "`B.Name` **overrides** the virtual method, so a call through an `A` reference dispatches to `B` at runtime. `C.Name` uses `new`, "
        "which **hides** the base method: the call is bound at compile time to the static type `A`, so `A.Name` runs. Hiding with `new` "
        "rarely expresses the intent and usually indicates a design smell.",
-       code='class A { public virtual string Name() => "A"; }\nclass B : A { public override string Name() => "B"; }\n'
-            'class C : A { public new string Name() => "C"; }\n\nA b = new B();\nA c = new C();\nConsole.WriteLine(b.Name() + c.Name());',
+       code='A b = new B();\nA c = new C();\nConsole.WriteLine(b.Name() + c.Name());\n\n'
+            'class A { public virtual string Name() => "A"; }\nclass B : A { public override string Name() => "B"; }\n'
+            'class C : A { public new string Name() => "C"; }',
        lang="csharp", tags=["polymorphism", "virtual"], seconds=90),
 
     mc("cs-008", T, C, "Intermediate", "Dictionary lookup complexity",
